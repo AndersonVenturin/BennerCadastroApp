@@ -1,0 +1,78 @@
+﻿<Window x:Class="Benner.CadastroApp.Views.ProdutoView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Cadastro de Produtos" Height="500" Width="800"
+        WindowStartupLocation="CenterScreen">
+    <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
+    </Window.Resources>
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0" Margin="0,0,0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="10"/>
+                <ColumnDefinition Width="200"/>
+                <ColumnDefinition Width="5"/>
+                <ColumnDefinition Width="30"/>
+                <ColumnDefinition Width="0"/>
+                <ColumnDefinition Width="100"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <TextBlock Text="Filtro" Grid.Row="0" Grid.Column="0" VerticalAlignment="Center"/>
+            <TextBlock Text="Valor" Grid.Row="0" Grid.Column="2" VerticalAlignment="Center"/>
+            <TextBlock Text=" 🛈"
+               Foreground="Gray"
+               FontWeight="Bold"
+               Cursor="Hand"
+               Margin="26,0,58,26"
+               ToolTip="Clique para ver exemplos"
+               MouseLeftButtonDown="ExibirHint_Click" Grid.Column="2" Grid.RowSpan="2"/>
+
+            <ComboBox Grid.Row="1" Grid.Column="0"
+              Width="120"
+              ItemsSource="{Binding OpcoesFiltro}"
+              SelectedItem="{Binding FiltroSelecionado}" />
+
+            <TextBox Grid.Row="1" Grid.Column="2"
+             Width="200"
+             Text="{Binding ValorFiltro, UpdateSourceTrigger=PropertyChanged}" />
+
+            <Button Grid.Row="1" Grid.Column="4"
+            Height="26"
+            Content="Filtrar"
+            Command="{Binding FiltrarCommand}" Grid.ColumnSpan="3" Margin="5,0,35,0" />
+        </Grid>
+
+        <DataGrid Grid.Row="1"
+                  ItemsSource="{Binding ProdutosFiltrados}"
+                  SelectedItem="{Binding ProdutoSelecionado}"
+                  AutoGenerateColumns="False"
+                  CanUserAddRows="False">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="Auto" IsReadOnly="True"/>
+                <DataGridTextColumn Header="Nome" Binding="{Binding Nome}" Width="*"/>
+                <DataGridTextColumn Header="Código" Binding="{Binding Codigo}" Width="*"/>
+                <DataGridTextColumn Header="Valor" Binding="{Binding Valor, StringFormat={}{0:C2}}">
+                </DataGridTextColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
+            <Button Content="Incluir" Width="80" Margin="5,0" Command="{Binding IncluirCommand}" />
+            <Button Content="Editar" Width="80" Margin="5,0" Command="{Binding EditarCommand}" />
+            <Button Content="Excluir" Width="80" Margin="5,0" Command="{Binding ExcluirCommand}" />
+            <Button Content="Salvar" Width="80" Margin="5,0" Command="{Binding SalvarCommand}" />
+        </StackPanel>
+    </Grid>
+</Window>
